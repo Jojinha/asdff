@@ -1,0 +1,23 @@
+repeat task.wait() until game:IsLoaded()
+
+print("Game loaded")
+
+-- ver todos os remotes
+for i,v in pairs(game:GetDescendants()) do
+    if v:IsA("RemoteEvent") or v:IsA("RemoteFunction") then
+        print("Remote encontrado:", v:GetFullName())
+    end
+end
+
+-- detectar partes que aparecem no mapa
+workspace.DescendantAdded:Connect(function(obj)
+    if obj:IsA("Part") then
+        print("Nova parte criada:", obj.Name, obj.Position)
+    end
+end)
+
+-- mostrar quando dinheiro muda
+local player = game.Players.LocalPlayer
+player:GetPropertyChangedSignal("leaderstats"):Connect(function()
+    print("Leaderstats mudou")
+end)
